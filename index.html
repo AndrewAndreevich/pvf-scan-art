@@ -40,7 +40,6 @@ h2{font-size:clamp(28px,3.8vw,48px);line-height:1.08;letter-spacing:-.02em;margi
 .stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .stage>img{width:100%}
 .stage.wide>img{aspect-ratio:4/3;object-fit:cover}
-.stage iframe{display:block;width:100%;height:min(78vh,720px);border:0;background:#111}
 .badge{position:absolute;left:12px;top:12px;background:rgba(8,9,10,.72);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink)}
 .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
 .thumbs img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%;cursor:pointer}
@@ -56,6 +55,14 @@ ul.how li:before{content:"";position:absolute;left:4px;top:19px;width:9px;height
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--ink)}
 .note{font-size:13.5px;color:var(--mut);margin:14px 0 0}
+#live{position:fixed;inset:0;z-index:100;background:#0b0c0d;display:none;flex-direction:column}
+#live.on{display:flex}
+.live-bar{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
+.live-t{font-size:15px;font-weight:600;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-n{font-size:14px;color:var(--mut);white-space:nowrap}
+.live-x{appearance:none;border:1px solid var(--acc);background:var(--acc);color:#0b0c0d;font:600 14px/1 inherit;padding:10px 16px;border-radius:999px;cursor:pointer}
+.live-box{flex:1;min-height:0}
+.live-box iframe{display:block;width:100%;height:100%;border:0;background:#111}
 /* magnifier */
 .zoom{cursor:crosshair;touch-action:none}
 .lens{position:absolute;width:210px;height:210px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 8px 30px rgba(0,0,0,.6);pointer-events:none;display:none;background-repeat:no-repeat;background-color:#111}
@@ -84,7 +91,6 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
   .wrap{padding:0 16px}
   .top nav a:nth-child(n+5){display:none}
   .time{flex-direction:column}.time div{border-right:0;border-bottom:1px solid var(--line)}.time div:last-child{border-bottom:0}
-  .stage iframe{height:76vh}
   table.cost th,table.cost td{padding:12px 12px;font-size:15px}
 }
 </style>
@@ -134,7 +140,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
         <li>A second shoot of the same work becomes a new version next to the first.</li>
       </ul>
       <div class="btns">
-        <button class="btn" data-live="pvf_ln_MvgJWy4R9FWYk4yohsq-N5MgebvKSQGaPyuNRIj4l8o" data-into="zoom">Open the live scan</button>
+        <button class="btn" data-live="pvf_ln_MvgJWy4R9FWYk4yohsq-N5MgebvKSQGaPyuNRIj4l8o" data-name="Someart2 · flat scan">Open the live scan</button>
         <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_MvgJWy4R9FWYk4yohsq-N5MgebvKSQGaPyuNRIj4l8o">New tab</a>
       </div>
       <p class="note">The picture on this page is the scan reduced to 2,400 px across. The live scan opens the full file.</p>
@@ -169,7 +175,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
         <li>The same scan also gives a textured 3D model.</li>
       </ul>
       <div class="btns">
-        <button class="btn" data-live="pvf_ln_naJOXX6iTl75bbbSLbRAKlhSZJMf13NGzGAJ6KQxwSY" data-into="st-lion">Open the live scan</button>
+        <button class="btn" data-live="pvf_ln_naJOXX6iTl75bbbSLbRAKlhSZJMf13NGzGAJ6KQxwSY" data-name="Lion · 3D scan">Open the live scan</button>
         <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_naJOXX6iTl75bbbSLbRAKlhSZJMf13NGzGAJ6KQxwSY">New tab</a>
       </div>
     </div>
@@ -202,7 +208,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
         <li>A work on the wall links to its own flat scan.</li>
       </ul>
       <div class="btns">
-        <button class="btn" data-live="pvf_ln_r1aO7VR0dMfPuSrgdPrLhTTtOVFkH9R7txCuflTKm5I" data-into="st-room2">Open the live scan</button>
+        <button class="btn" data-live="pvf_ln_r1aO7VR0dMfPuSrgdPrLhTTtOVFkH9R7txCuflTKm5I" data-name="TSSR Creative Lab, room 2 · 3D scan">Open the live scan</button>
         <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_r1aO7VR0dMfPuSrgdPrLhTTtOVFkH9R7txCuflTKm5I">New tab</a>
       </div>
       <p class="note">A room is a heavy scan: on a phone it takes up to a minute to load.</p>
@@ -231,7 +237,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
         <li>Saved viewpoints take a visitor straight to the works.</li>
       </ul>
       <div class="btns">
-        <button class="btn" data-live="pvf_ln_y5134SiApL4LrRyH3sVII6Ox8SXu-M8joEzvkXfHWdo" data-into="st-room1">Open the live scan</button>
+        <button class="btn" data-live="pvf_ln_y5134SiApL4LrRyH3sVII6Ox8SXu-M8joEzvkXfHWdo" data-name="TSSR Creative Lab, room 1 · 3D scan">Open the live scan</button>
         <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_y5134SiApL4LrRyH3sVII6Ox8SXu-M8joEzvkXfHWdo">New tab</a>
       </div>
     </div>
@@ -256,19 +262,29 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
 </div></section>
 </main>
 
+<div id="live" role="dialog" aria-modal="true" aria-label="Live scan">
+  <div class="live-bar"><b class="live-t">Live scan</b><a class="live-n" target="_blank" rel="noopener" href="#">Open in a new tab</a><button class="live-x" type="button" aria-label="Close the live scan">Close</button></div>
+  <div class="live-box"></div>
+</div>
+
 <footer><div class="wrap">PVF Scan · <a href="https://scan.pvf.asia">scan.pvf.asia</a> · The four scans on this page are real and are shown with view-only links.</div></footer>
 
 <script>
-// live scan: the picture is replaced by the scan service's own viewer
-document.querySelectorAll('[data-live]').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var st = document.getElementById(b.dataset.into); if (!st) return;
-    st.classList.remove('zoom');
-    st.innerHTML = '<iframe allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen loading="eager" src="https://scan.pvf.asia/#/s/' + b.dataset.live + '"></iframe>';
-    b.textContent = 'Live scan is open'; b.disabled = true; b.style.opacity = .55;
-    st.scrollIntoView({ behavior: 'smooth', block: 'center' });
+// live scan: the scan service's own viewer, over the whole window
+(function () {
+  var ov = document.getElementById('live'); var box = ov.querySelector('.live-box'); var ttl = ov.querySelector('.live-t'); var nt = ov.querySelector('.live-n');
+  function close() { ov.classList.remove('on'); box.innerHTML = ''; document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-live]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var url = 'https://scan.pvf.asia/#/s/' + b.dataset.live;
+      ttl.textContent = b.dataset.name || 'Live scan'; nt.href = url;
+      box.innerHTML = '<iframe allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen src="' + url + '"></iframe>';
+      ov.classList.add('on'); document.body.style.overflow = 'hidden';
+    });
   });
-});
+  ov.querySelector('.live-x').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('on')) close(); });
+})();
 // thumbnails swap the main picture
 document.querySelectorAll('.thumbs').forEach(function (t) {
   t.addEventListener('click', function (e) {
