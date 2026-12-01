@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PVF Scan for art spaces</title>
-<meta name="description" content="Artworks, studios and exhibition halls scanned with an ordinary camera. Four real scans you can open and walk through.">
+<meta name="description" content="Artworks, studios and exhibition halls scanned with an ordinary camera. Three real scans you can open and walk through.">
 <meta name="theme-color" content="#0b0c0d">
 <style>
 :root{--bg:#0b0c0d;--card:#141618;--line:#262a2e;--ink:#f1f2ee;--mut:#9aa0a3;--acc:#c9f04a;--r:14px;--w:1180px}
@@ -25,7 +25,7 @@ header.top{position:sticky;top:0;z-index:20;background:rgba(11,12,13,.86);backdr
 .kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
 h1{font-size:clamp(38px,6.4vw,84px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px;font-weight:650;max-width:15ch}
 .lead{font-size:clamp(18px,2.1vw,23px);color:var(--mut);max-width:60ch;margin:0}
-.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:44px}
 .jump a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
 .jump a:hover{border-color:var(--acc)}
 .jump img{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -84,7 +84,7 @@ table.cost td b{font-weight:600}
 footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);font-size:14px}
 @media (max-width:860px){
   .grid,.grid.art{grid-template-columns:1fr;gap:22px}
-  .jump{grid-template-columns:repeat(2,1fr)}
+  .jump{grid-template-columns:repeat(3,1fr);gap:8px}.jump b{padding:9px 10px 2px;font-size:13.5px}.jump span{padding:0 10px 10px;font-size:12px}
   .cols{grid-template-columns:1fr}
   .hero{padding:52px 0 38px}
   section.s{padding:52px 0}
@@ -105,12 +105,11 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
 <div class="wrap hero">
   <p class="kick">PVF Scan for art spaces</p>
   <h1>Works, studios and halls, scanned with a camera you already own</h1>
-  <p class="lead">Four real scans below. Nothing here is a mock-up: each one was shot by hand, processed by our pipeline and can be opened live in the browser, on a phone or a computer.</p>
+  <p class="lead">Three real scans below. Nothing here is a mock-up: each one was shot by hand, processed by our pipeline and can be opened live in the browser, on a phone or a computer.</p>
   <div class="jump">
     <a href="#flat"><img src="img/someart2.jpg" alt="Ink drawing, scanned flat" loading="eager"><b>Flat work</b><span>15 photos · 3 min</span></a>
     <a href="#object"><img src="img/lion_cover.jpg" alt="Bronze lion sculpture as a 3D scan"><b>Sculpture</b><span>439 photos · 61 min</span></a>
-    <a href="#studio"><img src="img/room2_cover.jpg" alt="Studio as a 3D scan"><b>Studio over time</b><span>5 versions · 13 days</span></a>
-    <a href="#hall"><img src="img/room1_cover.jpg" alt="Room as a 3D scan made from a laser scan"><b>Hall</b><span>1 laser scan · 49 min</span></a>
+    <a href="#studio"><img src="img/room2_cover.jpg" alt="Studio as a 3D scan"><b>Artists' studio over time</b><span>5 versions · 13 days</span></a>
   </div>
 </div>
 
@@ -188,7 +187,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
   <p class="sub">A resident's studio is scanned at the start and whenever something changes. Every scan is lined up with the first one, so a visitor stands in the same spot and moves through time.</p>
   <div class="grid">
     <div>
-      <div class="stage wide" id="st-room2"><img src="img/room2_cover.jpg" alt="Studio with easels, bookshelves and a red wall, 3D scan" width="800" height="600"><span class="badge">TSSR Creative Lab, room 2 · 3D scan</span></div>
+      <div class="stage wide" id="st-room2"><img src="img/room2_cover.jpg" alt="Studio with easels, bookshelves and a red wall, 3D scan" width="800" height="600"><span class="badge">TSSR Creative Lab, room 2 · artists' studio</span></div>
     </div>
     <div>
       <div class="time">
@@ -219,28 +218,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
 <section class="s" id="hall"><div class="wrap">
   <p class="num">04 · Halls and exhibitions</p>
   <h2>An exhibition that stays open after it closes</h2>
-  <p class="sub">A hall is scanned once the show is hung. The scan stays on the exhibition's page: past shows can be walked the way they were. Photos or a laser scanner, the pipeline takes both.</p>
-  <div class="grid">
-    <div>
-      <div class="stage wide" id="st-room1"><img src="img/room1_cover.jpg" alt="Room with shelves along a wall, 3D scan made from a laser scan" width="800" height="600"><span class="badge">TSSR Creative Lab, room 1 · from a laser scan</span></div>
-    </div>
-    <div>
-      <div class="facts">
-        <div><b>1</b><span>laser scan file (E57), 1.1 GB</span></div>
-        <div><b>49 min</b><span>processing</span></div>
-        <div><b>1.7 M</b><span>points in the 3D scan</span></div>
-        <div><b>367</b><span>walls and objects recognised</span></div>
-      </div>
-      <ul class="how">
-        <li>Made from a single laser scan, with no photo shoot at all.</li>
-        <li>A mesh with 500,000 triangles is made alongside, for plans and measurements.</li>
-        <li>Saved viewpoints take a visitor straight to the works.</li>
-      </ul>
-      <div class="btns">
-        <button class="btn" data-live="pvf_ln_y5134SiApL4LrRyH3sVII6Ox8SXu-M8joEzvkXfHWdo" data-name="TSSR Creative Lab, room 1 · 3D scan">Open the live scan</button>
-        <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_y5134SiApL4LrRyH3sVII6Ox8SXu-M8joEzvkXfHWdo">New tab</a>
-      </div>
-    </div>
+  <p class="sub">A hall is scanned the same way as the studio above, once the show is hung. The scan stays on the exhibition's page: past shows can be walked the way they were.</p>
+  <div class="cols">
+    <div><h3>Same shoot</h3><p>One person walks the hall with a camera. A room like the studio above takes a few hundred photos, a large hall about a thousand.</p></div>
+    <div><h3>Works stay linked</h3><p>A work on the wall opens its own flat scan, the way the drawing does in the studio scan.</p></div>
+    <div><h3>Every show kept</h3><p>Each hang is a version of the same hall. A visitor picks a show on the timeline and walks it.</p></div>
+  </div>
+  <div class="btns">
+    <button class="btn" data-live="pvf_ln_r1aO7VR0dMfPuSrgdPrLhTTtOVFkH9R7txCuflTKm5I" data-name="TSSR Creative Lab, room 2 · 3D scan">See it on the studio scan</button>
   </div>
 </div></section>
 
@@ -267,7 +252,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);fon
   <div class="live-box"></div>
 </div>
 
-<footer><div class="wrap">PVF Scan · <a href="https://scan.pvf.asia">scan.pvf.asia</a> · The four scans on this page are real and are shown with view-only links.</div></footer>
+<footer><div class="wrap">PVF Scan · <a href="https://scan.pvf.asia">scan.pvf.asia</a> · The three scans on this page are real and are shown with view-only links.</div></footer>
 
 <script>
 // live scan: the scan service's own viewer, over the whole window
