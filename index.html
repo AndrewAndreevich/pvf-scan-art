@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PVF Scan for art spaces</title>
+<meta name="description" content="Artworks, studios and exhibition halls scanned with an ordinary camera. Four real scans you can open and walk through.">
+<meta name="theme-color" content="#0b0c0d">
+<style>
+:root{--bg:#0b0c0d;--card:#141618;--line:#262a2e;--ink:#f1f2ee;--mut:#9aa0a3;--acc:#c9f04a;--r:14px;--w:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,12,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:58px}
+.brand{font-weight:700;letter-spacing:.08em;font-size:14px;text-decoration:none}
+.top nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{font-size:14px;color:var(--mut);text-decoration:none}
+.top nav a:hover{color:var(--ink)}
+.hero{padding:84px 0 56px}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 18px}
+h1{font-size:clamp(38px,6.4vw,84px);line-height:1.02;letter-spacing:-.03em;margin:0 0 22px;font-weight:650;max-width:15ch}
+.lead{font-size:clamp(18px,2.1vw,23px);color:var(--mut);max-width:60ch;margin:0}
+.jump{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:44px}
+.jump a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
+.jump a:hover{border-color:var(--acc)}
+.jump img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.jump b{display:block;padding:12px 14px 2px;font-size:15px;font-weight:600}
+.jump span{display:block;padding:0 14px 13px;font-size:13px;color:var(--mut)}
+section.s{padding:72px 0;border-top:1px solid var(--line)}
+.num{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+h2{font-size:clamp(28px,3.8vw,48px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;font-weight:650}
+.sub{color:var(--mut);max-width:62ch;margin:0 0 30px;font-size:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px;align-items:start}
+.grid.art{grid-template-columns:minmax(0,.8fr) minmax(0,1fr)}
+.stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stage>img{width:100%}
+.stage.wide>img{aspect-ratio:4/3;object-fit:cover}
+.stage iframe{display:block;width:100%;height:min(78vh,720px);border:0;background:#111}
+.badge{position:absolute;left:12px;top:12px;background:rgba(8,9,10,.72);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12.5px;color:var(--ink)}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.thumbs img{border-radius:10px;border:1px solid var(--line);aspect-ratio:16/9;object-fit:cover;width:100%;cursor:pointer}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:0 0 22px}
+.facts div{background:var(--card);padding:16px 18px}
+.facts b{display:block;font-size:26px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.facts span{font-size:13.5px;color:var(--mut)}
+ul.how{list-style:none;margin:0 0 24px;padding:0}
+ul.how li{padding:11px 0 11px 30px;border-bottom:1px solid var(--line);position:relative;color:#d7d9d5;font-size:16px}
+ul.how li:before{content:"";position:absolute;left:4px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:1px solid var(--acc);background:var(--acc);color:#0b0c0d;font:600 15px/1 inherit;padding:14px 20px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.note{font-size:13.5px;color:var(--mut);margin:14px 0 0}
+/* magnifier */
+.zoom{cursor:crosshair;touch-action:none}
+.lens{position:absolute;width:210px;height:210px;border-radius:50%;border:2px solid var(--acc);box-shadow:0 8px 30px rgba(0,0,0,.6);pointer-events:none;display:none;background-repeat:no-repeat;background-color:#111}
+/* versions */
+.time{display:flex;gap:0;margin:0 0 22px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.time div{flex:1;padding:14px 16px;background:var(--card);border-right:1px solid var(--line)}
+.time div:last-child{border-right:0}
+.time b{display:block;font-size:15px}
+.time span{font-size:13px;color:var(--mut)}
+table.cost{width:100%;border-collapse:collapse;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+table.cost th,table.cost td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+table.cost th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:600}
+table.cost tr:last-child td{border-bottom:0}
+table.cost td b{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:26px}
+.cols div{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.cols h3{margin:0 0 8px;font-size:18px}
+.cols p{margin:0;color:var(--mut);font-size:15.5px}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--mut);font-size:14px}
+@media (max-width:860px){
+  .grid,.grid.art{grid-template-columns:1fr;gap:22px}
+  .jump{grid-template-columns:repeat(2,1fr)}
+  .cols{grid-template-columns:1fr}
+  .hero{padding:52px 0 38px}
+  section.s{padding:52px 0}
+  .wrap{padding:0 16px}
+  .top nav a:nth-child(n+5){display:none}
+  .time{flex-direction:column}.time div{border-right:0;border-bottom:1px solid var(--line)}.time div:last-child{border-bottom:0}
+  .stage iframe{height:76vh}
+  table.cost th,table.cost td{padding:12px 12px;font-size:15px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">PVF SCAN</a>
+  <nav><a href="#flat">Flat works</a><a href="#object">Objects</a><a href="#studio">Studios</a><a href="#hall">Halls</a><a href="#setup">Setup</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <p class="kick">PVF Scan for art spaces</p>
+  <h1>Works, studios and halls, scanned with a camera you already own</h1>
+  <p class="lead">Four real scans below. Nothing here is a mock-up: each one was shot by hand, processed by our pipeline and can be opened live in the browser, on a phone or a computer.</p>
+  <div class="jump">
+    <a href="#flat"><img src="img/someart2.jpg" alt="Ink drawing, scanned flat" loading="eager"><b>Flat work</b><span>15 photos · 3 min</span></a>
+    <a href="#object"><img src="img/lion_cover.jpg" alt="Bronze lion sculpture as a 3D scan"><b>Sculpture</b><span>439 photos · 61 min</span></a>
+    <a href="#studio"><img src="img/room2_cover.jpg" alt="Studio as a 3D scan"><b>Studio over time</b><span>5 versions · 13 days</span></a>
+    <a href="#hall"><img src="img/room1_cover.jpg" alt="Room as a 3D scan made from a laser scan"><b>Hall</b><span>1 laser scan · 49 min</span></a>
+  </div>
+</div>
+
+<section class="s" id="flat"><div class="wrap">
+  <p class="num">01 · Artworks · Flat</p>
+  <h2>One flat, square image of the work, in full detail</h2>
+  <p class="sub">For paintings, drawings and prints. Instead of one photo at an angle, the artist takes fifteen to twenty close-ups. The pipeline stitches them into a single image with no perspective and no lens distortion.</p>
+  <div class="grid art">
+    <div>
+      <div class="stage zoom" id="zoom" data-hi="img/someart2_zoom.jpg">
+        <img src="img/someart2.jpg" alt="Ink drawing on paper, scanned flat edge to edge" width="1000" height="1530">
+        <span class="badge">Move over the work to zoom</span>
+        <div class="lens"></div>
+      </div>
+    </div>
+    <div>
+      <div class="facts">
+        <div><b>15</b><span>hand-held photos, 140 MB</span></div>
+        <div><b>3 min</b><span>processing, start to finish</span></div>
+        <div><b>2,938 × 4,466</b><span>pixels in the result, 13 megapixels</span></div>
+        <div><b>2</b><span>shoots of the same work, kept as versions</span></div>
+      </div>
+      <ul class="how">
+        <li>Shot on an easel, in the room, without a tripod or special light.</li>
+        <li>The edge of the sheet is found automatically and the image is cropped to it.</li>
+        <li>Brightness is evened out between frames, so there are no bands or patches.</li>
+        <li>A second shoot of the same work becomes a new version next to the first.</li>
+      </ul>
+      <div class="btns">
+        <button class="btn" data-live="pvf_ln_MvgJWy4R9FWYk4yohsq-N5MgebvKSQGaPyuNRIj4l8o" data-into="zoom">Open the live scan</button>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_MvgJWy4R9FWYk4yohsq-N5MgebvKSQGaPyuNRIj4l8o">New tab</a>
+      </div>
+      <p class="note">The picture on this page is the scan reduced to 2,400 px across. The live scan opens the full file.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="object"><div class="wrap">
+  <p class="num">02 · Artworks · Object</p>
+  <h2>Sculptures and objects you can turn around</h2>
+  <p class="sub">The same camera, walked around the piece. The result is a 3D scan that keeps the surface as it is: patina, relief, the stone it stands on.</p>
+  <div class="grid">
+    <div>
+      <div class="stage wide" id="st-lion"><img id="lion-main" src="img/lion_cover.jpg" alt="Bronze lion, 3D scan" width="800" height="600"><span class="badge">Lion, Tbilisi · 3D scan</span></div>
+      <div class="thumbs" data-main="lion-main">
+        <img src="img/lion_1.jpg" alt="The lion from the side, with the street around it">
+        <img src="img/lion_2.jpg" alt="The lion from behind">
+        <img src="img/lion_cover.jpg" alt="The lion cut out from its surroundings">
+      </div>
+    </div>
+    <div>
+      <div class="facts">
+        <div><b>439</b><span>photos, 340 MB</span></div>
+        <div><b>61 min</b><span>processing</span></div>
+        <div><b>1.5 M</b><span>points in the 3D scan</span></div>
+        <div><b>1</b><span>shoot, outdoors, on a street</span></div>
+      </div>
+      <ul class="how">
+        <li>Shot in a public place, with people and cars passing by.</li>
+        <li>The object is cut out from the street, so the page shows only the work.</li>
+        <li>Opens in a browser: turn it, come closer, look from below.</li>
+        <li>The same scan also gives a textured 3D model.</li>
+      </ul>
+      <div class="btns">
+        <button class="btn" data-live="pvf_ln_naJOXX6iTl75bbbSLbRAKlhSZJMf13NGzGAJ6KQxwSY" data-into="st-lion">Open the live scan</button>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_naJOXX6iTl75bbbSLbRAKlhSZJMf13NGzGAJ6KQxwSY">New tab</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="studio"><div class="wrap">
+  <p class="num">03 · Studios over time</p>
+  <h2>A studio scanned again and again, as the work in it changes</h2>
+  <p class="sub">A resident's studio is scanned at the start and whenever something changes. Every scan is lined up with the first one, so a visitor stands in the same spot and moves through time.</p>
+  <div class="grid">
+    <div>
+      <div class="stage wide" id="st-room2"><img src="img/room2_cover.jpg" alt="Studio with easels, bookshelves and a red wall, 3D scan" width="800" height="600"><span class="badge">TSSR Creative Lab, room 2 · 3D scan</span></div>
+    </div>
+    <div>
+      <div class="time">
+        <div><b>12 Nov</b><span>117 photos, first scan</span></div>
+        <div><b>12 Nov</b><span>452 photos, full room</span></div>
+        <div><b>25 Nov</b><span>1,109 photos, room changed</span></div>
+      </div>
+      <div class="facts">
+        <div><b>5</b><span>versions of the room in 13 days</span></div>
+        <div><b>11.9 GB</b><span>of photos in three shoots</span></div>
+        <div><b>4.0 M</b><span>points in the latest 3D scan</span></div>
+        <div><b>567</b><span>walls, furniture and objects recognised</span></div>
+      </div>
+      <ul class="how">
+        <li>Walk the room in the browser, switch between versions on a timeline.</li>
+        <li>Objects are found and named automatically: chairs, curtains, plants, framed works.</li>
+        <li>A work on the wall links to its own flat scan.</li>
+      </ul>
+      <div class="btns">
+        <button class="btn" data-live="pvf_ln_r1aO7VR0dMfPuSrgdPrLhTTtOVFkH9R7txCuflTKm5I" data-into="st-room2">Open the live scan</button>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_r1aO7VR0dMfPuSrgdPrLhTTtOVFkH9R7txCuflTKm5I">New tab</a>
+      </div>
+      <p class="note">A room is a heavy scan: on a phone it takes up to a minute to load.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="hall"><div class="wrap">
+  <p class="num">04 · Halls and exhibitions</p>
+  <h2>An exhibition that stays open after it closes</h2>
+  <p class="sub">A hall is scanned once the show is hung. The scan stays on the exhibition's page: past shows can be walked the way they were. Photos or a laser scanner, the pipeline takes both.</p>
+  <div class="grid">
+    <div>
+      <div class="stage wide" id="st-room1"><img src="img/room1_cover.jpg" alt="Room with shelves along a wall, 3D scan made from a laser scan" width="800" height="600"><span class="badge">TSSR Creative Lab, room 1 · from a laser scan</span></div>
+    </div>
+    <div>
+      <div class="facts">
+        <div><b>1</b><span>laser scan file (E57), 1.1 GB</span></div>
+        <div><b>49 min</b><span>processing</span></div>
+        <div><b>1.7 M</b><span>points in the 3D scan</span></div>
+        <div><b>367</b><span>walls and objects recognised</span></div>
+      </div>
+      <ul class="how">
+        <li>Made from a single laser scan, with no photo shoot at all.</li>
+        <li>A mesh with 500,000 triangles is made alongside, for plans and measurements.</li>
+        <li>Saved viewpoints take a visitor straight to the works.</li>
+      </ul>
+      <div class="btns">
+        <button class="btn" data-live="pvf_ln_y5134SiApL4LrRyH3sVII6Ox8SXu-M8joEzvkXfHWdo" data-into="st-room1">Open the live scan</button>
+        <a class="btn ghost" target="_blank" rel="noopener" href="https://scan.pvf.asia/#/s/pvf_ln_y5134SiApL4LrRyH3sVII6Ox8SXu-M8joEzvkXfHWdo">New tab</a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="s" id="setup"><div class="wrap">
+  <p class="num">05 · Setup</p>
+  <h2>One setup for every kind of scan</h2>
+  <p class="sub">Works, studios and halls go through the same pipeline. Who shoots and how fast the result is needed is decided once.</p>
+  <div class="cols">
+    <div><h3>Who scans</h3><p>We train one or two people from the team on their own works. Members can also scan their works themselves and upload them from their account.</p></div>
+    <div><h3>Where it is processed</h3><p>In the cloud: photos, processing and results. The art space keeps no hardware and pays per processed scan.</p></div>
+    <div><h3>How it is shown</h3><p>Each scan gets a link. It opens without an account and can be placed on the artwork, studio or exhibition page of the site.</p></div>
+  </div>
+  <table class="cost">
+    <tr><th>Processing, per scan</th><th>Night queue, 3:00–9:00</th><th>At once</th></tr>
+    <tr><td><b>Artwork</b>, flat or object</td><td>$3</td><td>$4</td></tr>
+    <tr><td><b>Studio or hall</b></td><td>$7</td><td>$10</td></tr>
+  </table>
+  <p class="note">Prices cover computer time and our handling of the scan: checks, publishing, previews. Storage is billed separately by volume.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">PVF Scan · <a href="https://scan.pvf.asia">scan.pvf.asia</a> · The four scans on this page are real and are shown with view-only links.</div></footer>
+
+<script>
+// live scan: the picture is replaced by the scan service's own viewer
+document.querySelectorAll('[data-live]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var st = document.getElementById(b.dataset.into); if (!st) return;
+    st.classList.remove('zoom');
+    st.innerHTML = '<iframe allow="fullscreen; xr-spatial-tracking; accelerometer; gyroscope" allowfullscreen loading="eager" src="https://scan.pvf.asia/#/s/' + b.dataset.live + '"></iframe>';
+    b.textContent = 'Live scan is open'; b.disabled = true; b.style.opacity = .55;
+    st.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+// thumbnails swap the main picture
+document.querySelectorAll('.thumbs').forEach(function (t) {
+  t.addEventListener('click', function (e) {
+    var m = document.getElementById(t.dataset.main);
+    if (e.target.tagName === 'IMG' && m) m.src = e.target.src;
+  });
+});
+// magnifier over the flat work
+(function () {
+  var z = document.getElementById('zoom'); if (!z) return;
+  var lens = z.querySelector('.lens'); var img = z.querySelector('img'); var hi = z.dataset.hi; var loaded = false; var K = 2.4;
+  function move(e) {
+    if (!z.classList.contains('zoom')) return;
+    if (!loaded) { lens.style.backgroundImage = 'url(' + hi + ')'; loaded = true; }
+    var r = img.getBoundingClientRect(); var x = e.clientX - r.left; var y = e.clientY - r.top;
+    if (x < 0 || y < 0 || x > r.width || y > r.height) { lens.style.display = 'none'; return; }
+    var s = lens.offsetWidth || 210;
+    lens.style.display = 'block';
+    lens.style.left = (x - s / 2) + 'px'; lens.style.top = (y - s / 2) + 'px';
+    lens.style.backgroundSize = (r.width * K) + 'px ' + (r.height * K) + 'px';
+    lens.style.backgroundPosition = (-(x * K - s / 2)) + 'px ' + (-(y * K - s / 2)) + 'px';
+    if (e.pointerType === 'touch') e.preventDefault();
+  }
+  z.addEventListener('pointermove', move); z.addEventListener('pointerdown', move);
+  z.addEventListener('pointerleave', function () { lens.style.display = 'none'; });
+  z.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') lens.style.display = 'none'; });
+})();
+</script>
+</body>
+</html>
